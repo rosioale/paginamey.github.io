@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot UMG</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.chat-container{
+    width:380px;
+    height:550px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-header{
+    background:#002855;
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-top-left-radius:15px;
+    border-top-right-radius:15px;
+    font-weight:bold;
+}
+
+.chat-box{
+    flex:1;
+    padding:10px;
+    overflow-y:auto;
+    font-size:14px;
+}
+
+.bot-message{
+    background:#e9ecef;
+    padding:8px 10px;
+    border-radius:10px;
+    margin:5px 0;
+    max-width:80%;
+}
+
+.user-message{
+    background:#002855;
+    color:white;
+    padding:8px 10px;
+    border-radius:10px;
+    margin:5px 0;
+    max-width:80%;
+    align-self:flex-end;
+}
+
+.chat-input{
+    display:flex;
+    border-top:1px solid #ccc;
+}
+
+.chat-input input{
+    flex:1;
+    padding:10px;
+    border:none;
+    outline:none;
+}
+
+.chat-input button{
+    background:#002855;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+.chat-input button:hover{
+    background:#004080;
+}
+</style>
+</head>
+
+<body bgcolor="#0099CC" background="IMAGENES/universidad.jpeg" text="#000000" link="#F9F9F9" vlink="#000000">
+
+<div class="chat-container">
+    <div class="chat-header">
+        🎓 UMG Virtual Assistant
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-box">
+            👋 Bienvenido a la Universidad Mariano Gálvez.<br><br>
+            Puedes escribir el número o directamente tu consulta:<br><br>
+            1️⃣ Carreras<br>
+            2️⃣ Inscripción<br>
+            3️⃣ Costos y Pagos<br>
+            4️⃣ Plataforma Virtual<br>
+            5️⃣ Contacto y Sedes
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Escribe tu opción o consulta...">
+        <button onclick="sendMessage()">Enviar</button>
+    </div>
+</div>
+
+<script>
+function sendMessage(){
+
+    var input = document.getElementById("userInput");
+    var message = input.value.toLowerCase().trim();
+    if(message === "") return;
+
+    var chatBox = document.getElementById("chatBox");
+
+    var userDiv = document.createElement("div");
+    userDiv.className = "user-message";
+    userDiv.innerHTML = message;
+    chatBox.appendChild(userDiv);
+
+    var botDiv = document.createElement("div");
+    botDiv.className = "bot-message";
+
+    // ===== CARRERAS =====
+    if(message === "1" || message.includes("carrera")){
+        botDiv.innerHTML =
+        "🎓 <b>Carreras Disponibles</b><br><br>" +
+        "• Ingeniería en Sistemas<br>" +
+        "• Derecho<br>" +
+        "• Administración de Empresas<br>" +
+        "• Psicología<br><br>" +
+        "Escribe el nombre de la carrera para más información.";
+    }
+
+    else if(message.includes("sistemas")){
+        botDiv.innerHTML =
+        "💻 <b>Ingeniería en Sistemas</b><br><br>" +
+        "Duración: 5 años<br>" +
+        "Modalidad: Presencial / Virtual<br>" +
+        "Campo laboral: Desarrollo de software, redes, seguridad informática.<br>" +
+        "Incluye cursos prácticos y tecnológicos actualizados.";
+		"Inscripción:Q850.00<br>"
+		"Cuota mensual:Q750.00<br><br>"
+		"Deseas información sobre el pensum o campo laboral"
+    }
+
+    else if(message.includes("derecho")){
+        botDiv.innerHTML =
+		  "💻 <b>Derecho</b><br><br>" +
+        "Duración: 4 años<br>" +
+        "Modalidad: Presencial / Virtual<br>" +
+        "Campo laboral: Derecho Penal, Civil, Constitucional.<br>" +
+        "Incluye cursos prácticos y reuniones lesgislativas.";
+		"Inscripción:Q950.00<br>"
+		"Cuota mensual:Q850.00<br><br>"
+		"Deseas información sobre el pensum o campo laboral"
+        "Campo laboral: Bufetes, juzgados, asesoría legal.";
+    }
+
+    else if(message.includes("administracion")){
+        botDiv.innerHTML =
+		
+        "📊 <b>Administración de Empresas/administración de empresas</b><br><br>" +
+		"Duración: 4 años<br>" +
+        "Modalidad: Presencial / Virtual<br>" +
+        "Campo laboral: Finanzas, Marketing y Gestión Empresarial.<br>" +
+        "Incluye cursos prácticos y reuniones para practicas en cierre de pemsum e inicio de pemsum.";
+		"Inscripción:Q950.00<br>"
+		"Cuota mensual:Q750.00<br><br>"
+		"Deseas información sobre el pensum o campo laboral"
+        "Campo laboral: Bufetes, juzgados, asesoría legal.";
+        "Campo laboral: Gerencia, empresas privadas, emprendimiento.";
+    }
+
+    else if(message.includes("psicologia")){
+        botDiv.innerHTML =
+        "🧠 <b>Psicología</b><br><br>" +
+		"Duración: 6 años<br>" +
+        "Modalidad: Presencial / Virtual<br>" +
+        "Campo laboral:  Clínicas, centros educativos y empresas.<br>" +
+        "Incluye enfoque clinico, educativo y organizacional.";
+		"Inscripción:Q950.00<br>"
+		"Cuota mensual:Q750.00<br><br>"
+		"Deseas información sobre el pensum o campo laboral"
+    }
+
+    // ===== INSCRIPCIÓN =====
+    else if(message === "2" || message.includes("inscripcion")){
+        botDiv.innerHTML =
+        "📝 <b>Proceso de Inscripción</b><br><br>" +
+        "1️⃣ Completar formulario<br>" +
+        "2️⃣ Presentar título nivel medio<br>" +
+        "3️⃣ DPI o partida de nacimiento<br>" +
+        "4️⃣ Realizar pago correspondiente<br><br>" +
+        "Puedes iniciar el proceso en línea o en sede.";
+    }
+
+    // ===== PAGOS =====
+    else if(message === "3" || message.includes("pago") || message.includes("costo")){
+        botDiv.innerHTML =
+        "💰 <b>Costos y Pagos</b><br><br>" +
+        "Incluye inscripción anual y cuotas mensuales.<br>" +
+        "Métodos de pago: Banco, transferencia o en sede.<br>" +
+        "Los costos varían según carrera y sede.<br><br>" +
+        "Indica tu carrera para información más específica.";
+    }
+
+    // ===== PLATAFORMA =====
+    else if(message === "4" || message.includes("plataforma")){
+        botDiv.innerHTML =
+        "💻 <b>Plataforma Virtual</b><br><br>" +
+        "1️⃣ Ingresar al portal institucional<br>" +
+        "2️⃣ Colocar usuario y contraseña<br>" +
+        "3️⃣ Acceder a cursos y materiales<br><br>" +
+        "Si olvidaste tu contraseña puedes recuperarla en el sistema.";
+    }
+
+    // ===== CONTACTO Y SEDES =====
+    else if(message === "5" || message.includes("sede") || message.includes("contacto")){
+        botDiv.innerHTML =
+        "📍 <b>Contacto y Sedes</b><br><br>" +
+        "La universidad cuenta con sedes en distintos departamentos del país.<br>" +
+        "Escribe tu departamento para darte información específica.<br><br>" +
+        "Teléfono central: 2411-1800";
+    }
+
+    else if(message.includes("guatemala")){
+        botDiv.innerHTML =
+        "📍 <b>Sede Guatemala</b><br>" +
+        "Ubicada en Ciudad de Guatemala.<br>" +
+        "Horario: 8:00 am a 5:00 pm.";
+    }
+
+    else if(message.includes("quetzaltenango") || message.includes("xela")){
+        botDiv.innerHTML =
+        "📍 <b>Sede Quetzaltenango</b><br>" +
+        "Ubicada en zona central de Xela.<br>" +
+        "Ofrece varias carreras disponibles.";
+    }
+
+    // ===== DEFAULT =====
+    else{
+        botDiv.innerHTML =
+        "❌ No entendí tu consulta.<br><br>" +
+        "Puedes escribir:<br>" +
+        "- Carreras<br>" +
+        "- Inscripción<br>" +
+        "- Pagos<br>" +
+        "- Plataforma<br>" +
+        "- Sede";
+    }
+
+    chatBox.appendChild(botDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
